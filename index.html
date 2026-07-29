@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PoGoSP</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07141d;color:white;font-family:Arial}
+header{height:72px;background:#061019;padding:14px 18px;display:flex;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:30px}h1 span{color:#48df6c}
+small{color:#9eb1bc}.buttons{padding:10px;background:#10232f;display:flex;gap:8px;overflow:auto}
+button{border:0;border-radius:10px;padding:11px 14px;font-weight:bold;background:#183240;color:white}
+button.active,#report{background:#48df6c;color:#06210d}
+#map{height:calc(100vh - 125px)}
+.box{position:fixed;z-index:1000;right:15px;bottom:25px;background:#0d202c;padding:14px;border-radius:15px;width:220px;border:1px solid #35505e}
+.box h3{margin:0 0 8px}.box p{font-size:13px;color:#b6c4cc}
+</style>
+</head>
+<body>
+
+<header>
+<div>
+<h1>PoGo<span>SP</span></h1>
+<small>Greater Manchester tracker</small>
+</div>
+<button id="report">+ Report</button>
+</header>
+
+<div class="buttons">
+<button class="active">All</button>
+<button>Rare</button>
+<button>Research</button>
+<button>4★</button>
+<button>Raids</button>
+</div>
+
+<div id="map"></div>
+
+<div class="box">
+<h3>PoGoSP Live</h3>
+<p>Rare Pokémon, useful research spawns, 4★ reports and raids.</p>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const map=L.map("map").setView([53.4808,-2.2426],10);
+
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+attribution:"© OpenStreetMap"
+}).addTo(map);
+
+const reports=[
+["Beldum","Rare",53.407,-2.157],
+["Gyarados","Rare",53.480,-2.310],
+["Magikarp","Research",53.443,-2.295],
+["5★ Raid","Raid",53.486,-2.238],
+["4★ Pokémon","4★",53.515,-2.105]
+];
+
+reports.forEach(r=>{
+L.marker([r[2],r[3]]).addTo(map)
+.bindPopup("<b>"+r[0]+"</b><br>"+r[1]);
+});
+
+document.getElementById("report").onclick=()=>{
+const name=prompt("What Pokémon or raid?");
+if(!name)return;
+alert(name+" report form will be added next!");
+};
+
+document.querySelectorAll(".buttons button").forEach(b=>{
+b.onclick=()=>{
+document.querySelectorAll(".buttons button").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");
+};
+});
+</script>
+
+</body>
+</html>
